@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout dengan Flexbox dalam CSS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-brands fa-css3-alt" style="color: #264de4;"></i>
+            <h2>Web Design</h2>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="materi1.html" class="active">Materi</a></li>
+            <li><a href="latihan.html">Latihan</a></li>
+            <li><a href="proyek.html">Proyek</a></li>
+        </ul>
+    </nav>
+
+    <section class="materi-hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=2055') center/cover;">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>📐 Layout dengan Flexbox</h1>
+            <p>Kuasai sistem tata letak modern untuk menyusun susunan menu, kartu, dan konten web secara fleksibel.</p>
+        </div>
+    </section>
+
+    <section class="materi-container" style="padding: 40px 20px; max-width: 1000px; margin: 0 auto;">
+        <div class="materi-content" style="line-height: 1.6; color: #333;">
+            
+            <h1 style="margin-bottom: 20px; font-size: 28px;">📐 Memahami Struktur Flexbox</h1>
+            
+            <p style="margin-bottom: 16px; text-align: justify;">
+                Membuat layout satu baris seperti *navbar* (menu navigasi) atau deretan kartu produk dulu sangatlah sulit. Namun, hadirnya **Flexbox (Flexible Box Layout)** menyelesaikan masalah tersebut. Konsep utamanya adalah membagi elemen menjadi dua bagian: **Flex Container** (wadah utama) dan **Flex Items** (elemen-elemen anak di dalamnya).
+            </p>
+            
+            <p style="margin-bottom: 24px; text-align: justify;">
+                Ketika kamu mengaktifkan Flexbox, elemen-elemen di dalamnya akan secara cerdas mengatur ukurannya sendiri agar muat di dalam ruang yang tersedia. Jika layarnya menyusut (seperti di HP), elemen tersebut bisa ikut mengecil atau turun ke bawah secara otomatis tanpa merusak struktur halaman web kamu.
+            </p>
+
+            <hr style="border: none; border-top: 1px solid #eef2f7; margin: 40px 0;">
+            
+            <h2 style="margin-top: 30px; margin-bottom: 16px; font-size: 22px;">🔧 4 Properti Kendali Utama</h2>
+            <p style="margin-bottom: 12px;">Untuk mengontrol arah dan posisi objek, kamu cukup menguasai 4 properti dasar berikut pada kontainer utamanya:</p>
+            
+            <ul style="margin-bottom: 24px; padding-left: 20px;">
+                <li style="margin-bottom: 12px;"><strong><code>display: flex;</code></strong> – Sakelar utama untuk mengubah elemen biasa menjadi kotak fleksibel. Properti ini wajib ditulis pertama kali.</li>
+                <li style="margin-bottom: 12px;"><strong><code>flex-direction;</code></strong> – Mengatur orientasi alur barisan objek. Bisa berjejer ke samping (<code>row</code>) ataupun beruntun ke bawah (<code>column</code>).</li>
+                <li style="margin-bottom: 12px;"><strong><code>justify-content;</code></strong> – Mengatur distribusi jarak horisontal. Pilihannya meliputi rata tengah (<code>center</code>), merapat ke ujung, atau menyebar rata (<code>space-around</code>).</li>
+                <li style="margin-bottom: 12px;"><strong><code>align-items;</code></strong> – Mengatur keselarasan posisi vertikal (atas, bawah, atau tepat di tengah-tengah tinggi wadahnya).</li>
+            </ul>
+
+            <h2 style="margin-top: 35px; margin-bottom: 16px; font-size: 22px;">📄 Contoh Kasus: Membuat Struktur Grid Menu</h2>
+            <p style="margin-bottom: 12px;">Berikut adalah contoh struktur penulisan CSS untuk meratakan elemen menu dengan warna dasar *Indigo* yang modern:</p>
+            
+            <div class="code-box" style="margin: 30px 0;">
+<pre style="margin: 0; padding: 15px;">
+/* File: style.css */
+.menu-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  background-color: #f1f5f9;
+}
+
+.menu-item {
+  width: 120px;
+  padding: 15px;
+  background-color: #6366f1; /* Warna Indigo */
+  color: #ffffff;
+  text-align: center;
+}
+</pre>
+            </div>
+
+            <div style="background: #f5f3ff; padding: 20px; border-radius: 12px; margin-top: 35px; border-left: 5px solid #8b5cf6; color: #5b21b6; line-height: 1.6;">
+                <strong>💡 Info Tambahan (Gap):</strong> Selain menggunakan `justify-content` untuk memberi jarak, kamu juga bisa menggunakan properti <code>gap: 15px;</code> langsung di dalam flex container untuk menciptakan jarak konisten antar kotak tanpa merusak perataan sisi kanan-kiri.
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section" style="padding: 40px 20px; background-color: #f8fafc;">
+        <h2 style="text-align: center; margin-bottom: 10px;">⚙️ Demo Interaktif: Eksperimen Tata Letak</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #64748b;">Eksperimen langsung! Ubah nilai <code>justify-content: space-between;</code> menjadi <code>flex-end;</code> untuk melihat elemen bergeser ke kanan.</p>
+        
+        <div class="demo-wrapper">
+            <div class="demo-editor">
+<textarea id="code-editor">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;style&gt;
+    .flex-wrapper {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .card-item {
+      width: 110px;
+      height: 80px;
+      background-color: #8b5cf6;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;div class="flex-wrapper"&gt;
+    &lt;div class="card-item"&gt;Item A&lt;/div&gt;
+    &lt;div class="card-item"&gt;Item B&lt;/div&gt;
+    &lt;div class="card-item"&gt;Item C&lt;/div&gt;
+  &lt;/div>
+
+&lt;/body&gt;
+&lt;/html&gt;
+</textarea>
+            </div>
+            
+            <div class="demo-output">
+                <iframe id="code-output"></iframe>
+            </div>
+        </div>
+        
+        <button class="run-btn" onclick="runCode()" style="margin-top: 20px;">
+            <i class="fa-solid fa-play"></i> Jalankan Kode
+        </button>
+    </section>
+
+    <section class="materi-navigation" style="padding: 30px 20px; display: flex; justify-content: space-between;">
+        <a href="box-model.html">
+            <button class="btn-kembali">
+                <i class="fa-solid fa-arrow-left"></i> Box Model & Border
+            </button>
+        </a>
+        <a href="latihan.html">
+            <button class="btn-lanjut">
+                Mulai Latihan <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </a>
+    </section>
+
+    <script>
+        function runCode() {
+            let htmlCode = document.getElementById("code-editor").value;
+            let outputFrame = document.getElementById("code-output");
+            let doc = outputFrame.contentDocument || outputFrame.contentWindow.document;
+            doc.open();
+            doc.write(htmlCode);
+            doc.close();
+        }
+
+        // Jalankan otomatis render kode saat halaman pertama kali dibuka
+        window.onload = runCode;
+    </script>
+
+</body>
+</html>

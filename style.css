@@ -1,0 +1,968 @@
+/* =========================================
+RESET UTAMA
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    overflow-x: hidden;
+}
+
+/* =========================================
+WRAPPER & SIDEBAR LAYOUT
+========================================= */
+.wrapper {
+    display: flex;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #071739;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    color: white;
+    text-decoration: none;
+}
+
+.sidebar ul li:hover {
+    background: #0d6efd;
+}
+
+.active {
+    background: #0d6efd;
+}
+
+/* =========================================
+MAIN CONTENT & TOPBAR
+========================================= */
+.main-content {
+    margin-left: 260px;
+    width: 100%;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.topbar i {
+    font-size: 24px;
+    color: #071739;
+}
+
+/* =========================================
+NAVBAR UTAMA (STICKY)
+========================================= */
+.navbar {
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 35px;
+    color: #ff5722; /* Logo HTML5 Warna Oranye */
+}
+
+.logo h2 {
+    color: #071739;
+    font-size: 24px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #071739;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover {
+    color: #0d6efd;
+}
+
+/* =========================================
+BERANDA: HERO SECTION
+========================================= */
+.hero {
+    background: linear-gradient(to right, #0d6efd, #4f8cff);
+    border-radius: 30px;
+    padding: 50px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.label {
+    background: white;
+    color: #0d6efd;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: flex;
+    gap: 15px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+.btn-primary,
+.btn-secondary {
+    white-space: nowrap;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: white;
+    color: #0d6efd;
+    border: none;
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 320px;
+}
+
+/* =========================================
+BERANDA: MENU GRID & FITUR
+========================================= */
+.section-title {
+    margin-top: 40px;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: #071739;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-icon i {
+    color: white;
+    font-size: 24px;
+}
+
+.blue { background: #0d6efd; }
+.green { background: #00b894; }
+.orange { background: #fd7e14; }
+.purple { background: #6f42c1; }
+
+.menu-card h3 { margin-bottom: 10px; }
+.menu-card p { color: #666; line-height: 1.7; margin-bottom: 20px; }
+.menu-card a { text-decoration: none; color: #0d6efd; font-weight: 600; }
+
+.fitur-box {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.fitur-item {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+}
+
+.fitur-item i {
+    font-size: 35px;
+    color: #0d6efd;
+    margin-bottom: 15px;
+}
+
+.fitur-item h4 { margin-bottom: 10px; }
+.fitur-item p { color: #666; line-height: 1.7; }
+
+/* =========================================
+HALAMAN MATERI: HERO BANNER
+========================================= */
+.materi-hero {
+    position: relative;
+    height: 350px;
+    background: url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=2070') center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: clamp(16px, 3vw, 20px);
+}
+
+/* =========================================
+HALAMAN MATERI: KONTEN TEKS UTAMA
+========================================= */
+.materi-container {
+    width: min(90%, 1200px);
+    margin: auto;
+    padding: 70px 0;
+}
+
+.materi-content h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #071739;
+    margin-bottom: 30px;
+}
+
+.materi-content p {
+    font-size: 18px;
+    line-height: 2;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.materi-list {
+    margin-top: 40px;
+}
+
+.list-item {
+    background: #eef4ff;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.list-item i {
+    color: #0d6efd;
+    margin-right: 10px;
+}
+
+/* =========================================
+HALAMAN MATERI: AREA KARTU (CARD MATERI)
+========================================= */
+.materi-card-container {
+    width: min(95%, 1400px);
+    margin: auto;
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.materi-card {
+    width: 100%;
+    max-width: 350px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.materi-card:hover {
+    transform: translateY(-8px);
+}
+
+.materi-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.materi-card .materi-content {
+    padding: 20px;
+}
+
+.materi-card .materi-content h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #071739;
+}
+
+.materi-card .materi-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.materi-card .materi-content button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #071739;
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.materi-card .materi-content button:hover {
+    background: #0d6efd;
+}
+
+/* =========================================
+HALAMAN DETAIL MATERI: AREA KODE & VIDEO
+========================================= */
+.code-section {
+    width: min(90%, 1200px);
+    margin: auto;
+    margin-bottom: 70px;
+}
+
+.code-title h2 {
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 25px;
+    color: #071739;
+}
+
+.code-box {
+    background: #071739;
+    padding: 35px;
+    border-radius: 20px;
+    overflow-x: auto;
+}
+
+.code-box pre {
+    color: #00ff99;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.video-section {
+    width: min(90%, 1200px);
+    margin: auto;
+    margin-bottom: 70px;
+}
+
+.video-section h2 {
+    font-size: clamp(28px, 5vw, 40px);
+    color: #071739;
+    margin-bottom: 30px;
+}
+
+.video-box {
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.video-box iframe {
+    width: 100%;
+    height: 500px;
+}
+
+/* =========================================
+DEMO INTERAKTIF (Gaya Code Tack)
+========================================= */
+.demo-section {
+    width: min(90%, 1200px);
+    margin: auto;
+    margin-bottom: 70px;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.demo-section h2 {
+    font-size: clamp(28px, 5vw, 36px);
+    color: #071739;
+    margin-bottom: 10px;
+}
+
+.demo-section p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.demo-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.demo-editor, .demo-output {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #eef4ff;
+}
+
+.demo-editor textarea {
+    width: 100%;
+    height: 300px;
+    background: #071739;
+    color: #00ff99;
+    padding: 20px;
+    font-family: 'Consolas', monospace;
+    font-size: 16px;
+    border: none;
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+}
+
+.demo-output {
+    background: #fff;
+}
+
+.demo-output iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    padding: 10px;
+}
+
+.run-btn {
+    background: #0d6efd;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.run-btn:hover {
+    background: #0b5ed7;
+}
+
+.run-btn i {
+    margin-right: 8px;
+}
+
+/* =========================================
+HALAMAN MATERI: NAVIGASI BAWAH (DISELARASKAN)
+========================================= */
+.materi-navigation {
+    width: min(90%, 1200px);
+    margin: auto;
+    margin-bottom: 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-kembali,
+.btn-lanjut {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-kembali {
+    background: #e9ecef;
+    color: #071739;
+}
+
+.btn-kembali:hover {
+    background: #dee2e6;
+}
+
+.btn-lanjut {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-lanjut:hover {
+    background: #0b5ed7;
+}
+
+/* =========================================
+RESPONSIVE: LAYOUT TABLET (MAX 992px)
+========================================= */
+@media(max-width: 992px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-button {
+        justify-content: center;
+    }
+}
+
+/* =========================================
+RESPONSIVE: LAYOUT HP (MAX 768px)
+========================================= */
+@media(max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-menu li {
+        flex-shrink: 0;
+    }
+
+    .nav-menu li a {
+        white-space: nowrap;
+        background: #eef4ff;
+        padding: 10px 16px;
+        border-radius: 10px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .hero {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .hero-image img {
+        max-width: 220px;
+        margin-top: 20px;
+    }
+
+    .menu-card {
+        padding: 25px;
+    }
+
+    .fitur-item {
+        padding: 25px;
+    }
+
+    .video-box iframe {
+        height: 250px;
+    }
+    
+    /* Penyesuaian Demo Interaktif untuk Mobile */
+    .demo-section {
+        padding: 25px 20px;
+    }
+
+    .demo-editor textarea,
+    .demo-output iframe {
+        height: 250px;
+    }
+
+    .materi-navigation {
+        flex-direction: column;
+    }
+
+    .btn-kembali,
+    .btn-lanjut {
+        width: 100%;
+    }
+
+    .materi-card {
+        max-width: 100%;
+    }
+/* ===================================================
+   GAYA TAMPILAN MATERI - KONSISTEN & RESPONSIF GRID
+   =================================================== */
+
+/* Pengaturan Dasar Browser */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    line-height: 1.6;
+}
+
+/* 1. ATURAN NAVBAR UTAMA */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-links li a:hover, 
+.nav-links li a.active {
+    color: #0f172a;
+}
+
+/* 2. ATURAN HERO BANNER */
+.hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                url('https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?q=80&w=2070&auto=format&fit=crop') center/cover;
+    padding: 100px 20px;
+    text-align: center;
+    color: #ffffff;
+    width: 100%;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    max-width: 750px;
+    margin: 0 auto;
+    color: #cbd5e0;
+}
+
+/* 3. ATURAN KONTEN UTAMA */
+.content-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 24px;
+}
+
+.main-title {
+    font-size: 30px;
+    color: #0b2347;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.pengantar-teks {
+    font-size: 15.5px;
+    color: #475569;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+.petunjuk-belajar {
+    font-size: 16px;
+    color: #334155;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* 4. GRID UTAMA 3 KOLOM */
+.materi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Membuat 3 kolom sama rata */
+    gap: 30px;
+}
+
+/* 5. ATURAN DETAIL KARTU MATERI */
+.materi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #eef2f7;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Menumpuk isi kartu dari atas ke bawah */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.materi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Gambar Kartu */
+.card-image-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.card-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Isi Teks & Tombol */
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-size: 19px;
+    color: #0b2347;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 14px;
+    color: #556275;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Mendorong tombol selalu presisi di bawah */
+}
+
+/* TOMBOL BACA SEKARANG MELENGKUNG PENUH */
+.btn-baca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #0b2347; /* Biru gelap khas platform Anda */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.btn-baca:hover {
+    background-color: #123363;
+}
+
+/* 6. RESPONSIF SMARTPHONE / TABLET */
+@media (max-width: 992px) {
+    .materi-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 Kolom di Tablet */
+    }
+}
+
+@media (max-width: 680px) {
+    .materi-grid {
+        grid-template-columns: 1fr; /* 1 Kolom lurus di HP */
+    }
+    .hero-content h1 {
+        font-size: 30px;
+    }
+    /* =========================================
+   CSS KHUSUS NAVBAR (BERLAKU UNTUK SEMUA HALAMAN)
+   ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    font-family: 'Poppins', sans-serif;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Efek saat kursor diarahkan ke menu lain */
+.nav-menu li a:hover {
+    color: #264de4;
+    background-color: #f1f5f9;
+}
+
+/* Kotak Biru untuk Menu yang Sedang Aktif */
+.nav-menu li a.active {
+    background-color: #264de4;
+    color: white;
+    box-shadow: 0 4px 6px rgba(38, 77, 228, 0.2);
+}
+}
+}

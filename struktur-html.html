@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Dasar HTML - Web Design</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <style>
+        /* ========================================================
+           STYLE NAVBAR ATAS (TOP NAVBAR) - DIOPTIMALKAN & RESPONSIF
+           ======================================================== */
+        .header-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
+        }
+
+        .logo i {
+            font-size: 24px;
+            color: #2f55d4;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Wadah Menu Navigasi */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* Efek Hover Menu */
+        .nav-menu li a:hover {
+            background: #f1f5f9;
+            color: #2f55d4;
+        }
+
+        /* Penanda Halaman Aktif */
+        .nav-menu li a.active {
+            background: #2f55d4;
+            color: white;
+            box-shadow: 0 4px 12px rgba(47, 85, 212, 0.25);
+        }
+
+        /* Dropdown Menu Materi (Tampilan Laptop/Desktop) */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 120%;
+            left: 0;
+            background: white;
+            min-width: 240px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            list-style: none;
+            padding: 8px 0;
+            
+            /* Menggunakan kombinasi opacity & visibility agar animasi transisi bekerja halus */
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+            z-index: 1000;
+        }
+
+        /* Muncul dengan efek smooth sliding & fading saat di-hover di laptop */
+        .dropdown:hover .dropdown-menu {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li a {
+            border-radius: 0 !important;
+            padding: 11px 20px !important;
+            font-size: 13.5px;
+            color: #475569;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        .dropdown-menu li a:hover {
+            background: #f1f5f9 !important;
+            color: #2f55d4 !important;
+        }
+
+        .arrow-icon {
+            font-size: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        /* Animasi putar ikon panah saat menu aktif */
+        .dropdown:hover .arrow-icon,
+        .dropdown.open .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Tombol Hamburger di HP */
+        #menuToggle {
+            display: none;
+            font-size: 22px;
+            color: #333;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* ========================================================
+           RESPONSIF LAYAR MOBILE / HP & TABLET (< 992px)
+           ======================================================== */
+        @media (max-width: 992px) {
+            .header-navbar {
+                padding: 15px 20px;
+            }
+
+            #menuToggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0 20px;
+                gap: 8px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                border-top: 1px solid #f1f5f9;
+                
+                /* Efek transisi meluncur ke bawah (accordion collapse) di HP */
+                max-height: 0;
+                overflow: hidden;
+                visibility: hidden;
+                opacity: 0;
+                transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease, visibility 0.3s;
+            }
+
+            .nav-menu.show {
+                max-height: 450px;
+                padding: 15px 20px;
+                visibility: visible;
+                opacity: 1;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            /* Mengubah sistem dropdown menjadi akordion vertikal di HP */
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                padding-left: 15px;
+                background: #f8fafc;
+                margin-top: 5px;
+                width: 100%;
+                
+                /* Pengaturan awal tertutup di layar HP */
+                visibility: hidden;
+                opacity: 0;
+                max-height: 0;
+                overflow: hidden;
+                transform: translateY(0);
+                transition: max-height 0.3s ease, opacity 0.3s ease;
+            }
+
+            /* Saat menu akordion "Materi Belajar" diklik di HP */
+            .dropdown.open .dropdown-menu {
+                visibility: visible;
+                opacity: 1;
+                max-height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i>
+            <h2>HTML-CSS CRAFT</h2>
+        </div>
+
+        <i class="fa-solid fa-bars" id="menuToggle"></i>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </a>
+            </li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle active">
+                    <i class="fa-solid fa-book-open"></i> Materi Belajar 
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="materi1.html"><i class="fa-solid fa-angle-right" style="font-size: 11px; margin-right: 5px; color:#2f55d4;"></i> Materi Dasar HTML</a></li>
+                    <li><a href="materi2.html"><i class="fa-solid fa-angle-right" style="font-size: 11px; margin-right: 5px; color:#2f55d4;"></i> Materi Dasar CSS</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="latihan.html">
+                    <i class="fa-solid fa-pen-to-square"></i> Kuis
+                </a>
+            </li>
+            
+            <li>
+                <a href="proyek.html">
+                    <i class="fa-solid fa-folder-open"></i> Proyek
+                </a>
+            </li>
+
+            <li>
+                <a href="tentang.html">
+                    <i class="fa-solid fa-circle-info"></i> Tentang
+                </a>
+            </li>
+        </ul>
+    </header>
+
+
+    <section class="materi-hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Struktur Dasar HTML</h1>
+            <p>Memahami kerangka utama website</p>
+        </div>
+    </section>
+
+    <section class="materi-container" style="padding-bottom: 20px;">
+        <div class="materi-content">
+            <h1>📖 Apa Itu Struktur HTML?</h1>
+            <p>
+                HTML adalah fondasi dari setiap halaman web. Ia bertugas menyusun dan menggambarkan struktur halaman agar bisa ditampilkan oleh browser. Tanpa HTML, kamu tidak akan melihat elemen-elemen seperti teks, gambar, tautan, atau form di halaman web. 
+                Bisa dibilang, HTML adalah titik awal dari semua yang kamu lihat di internet.
+            </p>
+            <p>
+                Tag-tag ini wajib ada di setiap file HTML agar browser bisa membaca dan menampilkan kontennya dengan benar. Anggap saja struktur ini seperti kerangka rumah—tanpanya, desain dan isi tidak akan punya tempat untuk ditampilkan. 
+                Jadi, memahami struktur dasar HTML adalah langkah penting sebelum lanjut ke bagian tampilan atau fungsionalitas web.
+            </p>
+        </div>
+    </section>
+
+    <section class="code-section">
+        <div class="code-title">
+            <h2>💻 Contoh Kode: <span style="font-size: 18px; color: #666; font-weight: normal;">index.html</span></h2>
+        </div>
+        <div class="code-box">
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Halo Dunia&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Selamat Datang di Website Saya&lt;/h1&gt;
+    &lt;p&gt;Ini adalah paragraf pertama saya dalam HTML.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</pre>
+        </div>
+    </section>
+
+    <section class="materi-container" style="padding-top: 0; padding-bottom: 40px;">
+        <div class="materi-content">
+            <h1>Penjelasan & Fungsi Tag:</h1>
+            <div class="materi-list">
+                <div class="list-item">
+                    <i class="fa-solid fa-check"></i>
+                    <strong>&lt;!DOCTYPE html&gt;</strong>, Harus ditulis di baris paling atas. Fungsinya untuk memberi tahu browser bahwa dokumen ini menggunakan format fa-html5. Tanpa ini, browser bisa menampilkan halaman dalam mode kompatibilitas yang bisa menyebabkan tampilan tidak sesuai.
+                </div>
+                <div class="list-item">
+                    <i class="fa-solid fa-check"></i>
+                    <strong>&lt;html&gt; ... &lt;/html&gt;</strong>, Menandai awal dan akhir dari dokumen HTML. Semua elemen lain, termasuk <code>&lt;head&gt;</code> dan <code>&lt;body&gt;</code>, harus berada di dalam tag ini.
+                </div>
+                <div class="list-item">
+                    <i class="fa-solid fa-check"></i>
+                    <strong>&lt;head&gt; ... &lt;/head&gt;</strong>, Berisi informasi tentang dokumen HTML yang tidak langsung terlihat di halaman, seperti judul, metadata, link ke CSS eksternal, dan favicon. Bagian ini bisa dianggap sebagai “pengaturan” untuk halaman web.
+                </div>
+                <div class="list-item">
+                    <i class="fa-solid fa-check"></i>
+                    <strong>&lt;title&gt; ... &lt;/title&gt;</strong>, Menentukan judul halaman yang muncul di tab browser. Tag ini penting untuk SEO dan juga membantu pengguna mengenali halaman yang sedang dibuka.
+                </div>
+                <div class="list-item">
+                    <i class="fa-solid fa-check"></i>
+                    <strong>&lt;body&gt; ... &lt;/body&gt;</strong>, Bagian utama yang menampilkan semua konten halaman web, seperti teks, gambar, video, tombol, dan link. Ini adalah bagian yang dilihat langsung oleh pengunjung.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section">
+        <h2>⚙️ Demo Interaktif:</h2>
+        <p>Coba ubah kode HTML di kotak sebelah kiri, lalu klik tombol <strong>Jalankan Code</strong>.</p>
+        
+        <div class="demo-wrapper">
+            <div class="demo-editor">
+<textarea id="htmlCode">
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Halo Dunia</title>
+</head>
+<body>
+  <h1>Selamat Datang di Website Saya!</h1>
+  <p>Ini adalah paragraf pertama saya dalam HTML.</p>
+</body>
+</html>
+</textarea>
+            </div>
+            
+            <div class="demo-output">
+                <iframe id="output"></iframe>
+            </div>
+        </div>
+
+        <button class="run-btn" onclick="runHTML()">
+            <i class="fa-solid fa-play"></i> Jalankan Code
+        </button>
+    </section>
+
+    <section class="materi-navigation">
+        <a href="materi1.html">
+            <button class="btn-kembali">
+                <i class="fa-solid fa-arrow-left"></i> Kembali
+            </button>
+        </a>
+        <a href="heading-paragraf.html">
+            <button class="btn-lanjut">
+                Materi Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </a>
+    </section>
+
+    <script>
+        function runHTML() {
+            const htmlCode = document.getElementById("htmlCode").value;
+            const outputFrame = document.getElementById("output");
+            
+            const iframeDoc = outputFrame.contentDocument || outputFrame.contentWindow.document;
+            
+            iframeDoc.open();
+            // Injeksi font modern agar output iframe serasi dan rapi
+            iframeDoc.write('<style>body{font-family: Arial, sans-serif; padding:15px; color:#333; line-height:1.6;}</style>' + htmlCode);
+            iframeDoc.close();
+        }
+
+        // Jalankan kode pertama kali saat halaman dimuat
+        document.addEventListener("DOMContentLoaded", function() {
+            runHTML();
+        });
+    </script>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.querySelector(".nav-menu");
+            const dropdown = document.querySelector(".dropdown");
+            const dropdownToggle = document.querySelector(".dropdown-toggle");
+
+            // 1. Fungsi Klik Menu Hamburger (Garis Tiga) di HP
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener("click", function(e) {
+                    e.stopPropagation(); // Mencegah event bubbling bentrok
+                    navMenu.classList.toggle("show");
+                });
+            }
+
+            // 2. Fungsi Klik Menu "Materi Belajar" khusus di Layar HP/Tablet
+            if (dropdownToggle && dropdown) {
+                dropdownToggle.addEventListener("click", function(e) {
+                    if (window.innerWidth <= 992) {
+                        e.preventDefault(); // Mencegah link '#' melompat ke atas halaman
+                        e.stopPropagation();
+                        dropdown.classList.toggle("open");
+                    }
+                });
+            }
+
+            // 3. Fungsi Auto-Close: Menutup menu jika user mengklik area mana saja di luar navbar
+            document.addEventListener("click", function() {
+                if (window.innerWidth <= 992) {
+                    if (navMenu && navMenu.classList.contains("show")) {
+                        navMenu.classList.remove("show");
+                    }
+                    if (dropdown && dropdown.classList.contains("open")) {
+                        dropdown.classList.remove("open");
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
